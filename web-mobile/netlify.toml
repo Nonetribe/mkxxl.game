@@ -1,0 +1,19 @@
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+# 强制指定 JS 和 JSON 的类型，防止手机浏览器解析失败
+[[redirects]]
+  from = "/*.js"
+  to = "/:splat"
+  status = 200
+  [redirects.headers]
+    Content-Type = "application/javascript"
+
+[[redirects]]
+  from = "/*.json"
+  to = "/:splat"
+  status = 200
+  [redirects.headers]
+    Content-Type = "application/json"
